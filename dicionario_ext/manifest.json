@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Dicionário (Dicio) - Significado completo",
+  "version": "1.0.0",
+  "description": "Ao selecionar uma palavra, mostra a opção 'ver significado completo' para abrir o Dicio.",
+  "permissions": ["contextMenus", "tabs"],
+  "host_permissions": ["https://www.dicio.com.br/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
+
